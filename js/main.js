@@ -1,5 +1,6 @@
-import {createPhotos} from './data.js';
+import {getPhotos} from './api.js';
 import {renderPictures} from './pictures.js';
+import {showLoadError} from './messages.js';
 import './form.js';
 
-renderPictures(createPhotos());
+getPhotos().then(renderPictures).catch(showLoadError);
