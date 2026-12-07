@@ -1,5 +1,7 @@
 import {resetScale} from './scale.js';
 import {resetEffects} from './effects.js';
+import {sendPhoto} from './api.js';
+import {showMessage} from './messages.js';
 
 const form = document.querySelector('.img-upload__form');
 const fileInput = form.querySelector('.img-upload__input');
@@ -7,6 +9,7 @@ const overlay = form.querySelector('.img-upload__overlay');
 const closeButton = form.querySelector('.img-upload__cancel');
 const hashtags = form.querySelector('.text__hashtags');
 const description = form.querySelector('.text__description');
+const submitButton = form.querySelector('.img-upload__submit');
 const pristine = new Pristine(form, {
   classTo: 'img-upload__field-wrapper',
   errorTextParent: 'img-upload__field-wrapper',
@@ -34,7 +37,7 @@ const closeForm = () => {
 };
 
 function onDocumentKeydown(evt) {
-  if (evt.key === 'Escape' && document.activeElement !== hashtags && document.activeElement !== description) {
+  if (evt.key === 'Escape' && !document.querySelector('.error') && document.activeElement !== hashtags && document.activeElement !== description) {
     evt.preventDefault();
     closeForm();
   }
@@ -50,9 +53,20 @@ const onFileInputChange = () => {
 };
 
 const onCloseButtonClick = () => closeForm();
-const onFormSubmit = (evt) => {
-  if (!pristine.validate()) {
-    evt.preventDefault();
+const onFormSubmit = async (evt) => {
+  evt.preventDefault();
+  if (!pristine.validate() || submitButton.disabled) {
+    return;
+  }
+  submitButton.disabled = true;
+  try {
+    await sendPhoto(new FormData(form));
+    closeForm();
+    showMessage('success');
+  } catch (error) {
+    showMessage('error');
+  } finally {
+    submitButton.disabled = false;
   }
 };
 

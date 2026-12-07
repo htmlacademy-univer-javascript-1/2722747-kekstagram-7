@@ -1395,3 +1395,14 @@ main {
 .hidden {
   display: none;
 }
+.data-error {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  padding: 20px;
+  color: #ffffff;
+  background-color: #d94b45;
+  text-align: center;
+}
