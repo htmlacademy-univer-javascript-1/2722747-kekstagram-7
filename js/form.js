@@ -2,6 +2,7 @@ import {resetScale} from './scale.js';
 import {resetEffects} from './effects.js';
 import {sendPhoto} from './api.js';
 import {showMessage} from './messages.js';
+import {isEscapeKey} from './util.js';
 
 const form = document.querySelector('.img-upload__form');
 const fileInput = form.querySelector('.img-upload__input');
@@ -49,7 +50,7 @@ const closeForm = () => {
 };
 
 function onDocumentKeydown(evt) {
-  if (evt.key === 'Escape' && !document.querySelector('.error') && document.activeElement !== hashtags && document.activeElement !== description) {
+  if (isEscapeKey(evt) && !document.querySelector('.error') && document.activeElement !== hashtags && document.activeElement !== description) {
     evt.preventDefault();
     closeForm();
   }

@@ -1,5 +1,3 @@
-const getRandomInteger = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const isEscapeKey = (evt) => evt.key === 'Escape';
 
-const getRandomArrayElement = (items) => items[getRandomInteger(0, items.length - 1)];
-
-export {getRandomInteger, getRandomArrayElement};
+export {isEscapeKey};

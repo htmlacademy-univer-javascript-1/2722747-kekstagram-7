@@ -1,3 +1,5 @@
+import {isEscapeKey} from './util.js';
+
 const showMessage = (type) => {
   const message = document.querySelector(`#${type}`).content.querySelector(`.${type}`).cloneNode(true);
   const button = message.querySelector(`.${type}__button`);
@@ -8,7 +10,7 @@ const showMessage = (type) => {
   };
 
   function onDocumentKeydown(evt) {
-    if (evt.key === 'Escape') {
+    if (isEscapeKey(evt)) {
       evt.preventDefault();
       closeMessage();
     }
